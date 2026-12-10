@@ -9,9 +9,9 @@ qué trade-offs se aceptan, cómo se medirá con una pareja de métricas acoplad
 y qué evidencia exige la próxima gate (G2). Los artefactos de Spec Kit del
 repositorio respaldan cada afirmación mediante enlaces relativos.
 
-## Cómo leer esta entrega en 10 minutos
+## Sobre la entrega
 
-1. Este README completo (5 min): señal dominante, comparación, selección,
+1. Este README completo: señal dominante, comparación, selección,
    métricas, gate y trazabilidad.
 2. [Constitución](san-gabriel-sdd/.specify/memory/constitution.md): principios I (cumplimiento) y IV (métricas acopladas).
 3. [spec.md](san-gabriel-sdd/specs/001-san-gabriel-capacidades/spec.md): FR-003, FR-007, historias 1 y 2 y sección "Próxima gate: G2".

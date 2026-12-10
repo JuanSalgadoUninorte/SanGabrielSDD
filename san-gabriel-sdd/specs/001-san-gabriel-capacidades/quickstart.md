@@ -58,7 +58,7 @@ framework; no ejecutar pruebas contra producción.
 
 Por cada caso, registrar identificador de prueba, versión del contrato,
 dependencia/entorno, precondiciones, hora, resultado esperado/observado,
-métricas, defectos, severidad, owner y evidencia sin datos sensibles. La
+métricas, defectos, severidad, responsable y evidencia sin datos sensibles. La
 prueba pasa solo si se cumplen los invariantes de integridad y privacidad y
 los presupuestos firmados; si un presupuesto no existe, el resultado queda
 inconcluso y G2 no se aprueba por ese criterio.

@@ -1,10 +1,10 @@
-# Implementation Plan: Capacidades digitales integradas San Gabriel
+# Plan de implementación: Capacidades digitales integradas San Gabriel
 
-**Branch**: `001-san-gabriel-capacidades` | **Date**: 2026-12-09 | **Spec**: specs/001-san-gabriel-capacidades/spec.md
+**Rama**: `001-san-gabriel-capacidades` | **Fecha**: 2026-12-09 | **Especificación**: [spec.md](spec.md)
 
-**Input**: Aclaraciones y requisitos de specs/001-san-gabriel-capacidades/spec.md
+**Entrada**: aclaraciones y requisitos de [spec.md](spec.md)
 
-## Summary
+## Resumen
 
 Construir por incrementos una experiencia web adaptable a móviles para agenda,
 teleconsulta sincrónica con documentos y resultados de laboratorio, más los
@@ -20,49 +20,48 @@ de privacidad y seguridad clínica, y gates proporcionales al riesgo. ADR-001
 propone la arquitectura; su aprobación de avance queda condicionada a G2 y a
 la evidencia del spike.
 
-## Technical Context
+## Contexto técnico
 
-**Language/Version**: No aplica a los artefactos de planificación. El runtime y
+**Lenguaje/versión**: No aplica a los artefactos de planificación. El runtime y
 lenguajes de los servicios nuevos se deciden después de verificar estándares
 hospitalarios, competencias del equipo, soporte del proveedor y contratación
 en G2.
 
-**Primary Dependencies**: Módulo de agenda del monolito on-premises como
+**Dependencias principales**: Módulo de agenda del monolito on-premises como
 autoridad de reservas; HCE externa y su ANS de interfaces; facturación y
 repositorio documental del legado; autenticación corporativa; pasarela de pago
 cuando aplique; SMS/WhatsApp para recordatorios; servicio sincrónico de
 audio/video por validar; mesa de ayuda clínica; conectividad segura con el
 centro de datos.
 
-**Storage**: El monolito conserva agenda y reservas; la HCE conserva los datos
+**Almacenamiento**: El monolito conserva agenda y reservas; la HCE conserva los datos
 clínicos que administra. La orquestación guarda solo el estado operacional
 mínimo necesario para idempotencia, conciliación y auditoría. Tecnología,
 retención, recuperación y residencia de esos datos se validan en G2 con
 seguridad, jurídico y operaciones.
 
-**Testing**: CI con pruebas unitarias, de contrato, integración y recorrido
+**Pruebas**: CI con pruebas unitarias, de contrato, integración y recorrido
 completo; pruebas de concurrencia, latencia, interrupción y recuperación;
 verificación de privacidad, control de acceso y seguridad clínica. Los
 ambientes preproductivos usan datos sintéticos o adecuadamente anonimizados.
 Las pruebas con proveedores usan entornos y credenciales de prueba aprobados.
 
-**Target Platform**: Aplicación web adaptable a móviles y servicios de
+**Plataforma objetivo**: Aplicación web adaptable a móviles y servicios de
 orquestación en nube pública, con conectividad segura hacia el centro de datos.
 Proveedor de nube, regiones, servicios administrados, dispositivos soportados
 y diseño detallado de red se validan en G2 y contratación.
 
-**Project Type**: Capacidad digital distribuida: interfaz de paciente,
+**Tipo de proyecto**: Capacidad digital distribuida: interfaz de paciente,
 herramientas asistidas, servicios de orquestación, adaptadores de integración
 y controles operativos.
 
-**Performance Goals**: Disponibilidad de extremo a extremo de al menos 99,9 %
+**Objetivos de desempeño**: Disponibilidad de extremo a extremo de al menos 99,9 %
 por capacidad y por sede urbana en horario crítico; reducción de al menos 30 %
 en tiempos de registro/admisión y 20 % relativa en inasistencias. Presupuestos
 de latencia, carga pico, retraso máximo de mensajes y metas de lead time,
-frecuencia de despliegue y éxito en CI se acuerdan en G2 con línea base; no se
-presuponen cifras ausentes.
+frecuencia de despliegue y éxito en CI se acuerdan en G2 con línea base.
 
-**Constraints**: Protección de datos personales en Colombia, confidencialidad,
+**Restricciones**: Protección de datos personales en Colombia, confidencialidad,
 mínimo privilegio, trazabilidad de consentimientos, integridad clínica,
 contratos y ANS externos, agenda monolítica como autoridad, ventanas de cambio
 de contratación pública, 8 personas internas de ingeniería, conectividad
@@ -70,7 +69,7 @@ intermitente y dispositivos heterogéneos en 5 puntos satélites. Ninguna
 prueba o liberación usa datos sensibles reales sin aprobación expresa y
 controles adecuados.
 
-**Scale/Scope**: 2 sedes urbanas, 5 puntos satélites y promedio aproximado de
+**Escala y alcance**: 2 sedes urbanas, 5 puntos satélites y promedio aproximado de
 4.000 citas diarias, con estacionalidad de vacunación y picos imprevistos en
 urgencias. El promedio no equivale a carga pico; concurrencia, crecimiento,
 límites por dependencia y dimensionamiento se miden y aprueban en G2.
@@ -104,20 +103,26 @@ valores asumidos:
 | Latencia, carga y retraso de colas | Línea base y presupuestos por recorrido/dependencia; perfil de concurrencia y carga pico observada | Operaciones, ingeniería y proveedor pertinente |
 | ANS y contratos de integraciones | Contrato/versión, límites, disponibilidad, ventanas, soporte y responsabilidades documentadas | Integración, jurídico, compras y proveedor |
 | Dimensionamiento ante campañas y urgencias | Datos agregados de demanda, escenarios de pico y margen de capacidad aprobado | Operaciones clínicas e ingeniería |
-| Metas sin valor en la consigna | Instrumento, línea base, periodo, responsable y meta para satisfacción digital, lead time, frecuencia de despliegue y ejecuciones exitosas en CI | Product owner, ingeniería y atención al usuario |
+| Metas sin valor en la consigna | Instrumento, línea base, periodo, responsable y meta para satisfacción digital, lead time, frecuencia de despliegue y ejecuciones exitosas en CI | Responsable de producto, ingeniería y atención al usuario |
 
-No se introducen cifras de latencia, concurrencia, volumen pico, SLA de
-proveedores ni satisfacción que no hayan sido medidos o aprobados.
+Latencia, concurrencia, volumen pico, ANS de proveedores y satisfacción se
+fijan solo con valores medidos o aprobados.
 
 ## Enfoque operativo y trade-offs
 
-**Decisión**: enfoque ágil/híbrido gobernado por evidencia. Entregar
-incrementos pequeños, independientes y reversibles, con controles de
-arquitectura, privacidad y seguridad clínica proporcionales al riesgo. Cada
-gate consume evidencia verificable; no se producen documentos ni reuniones
-sin una decisión o riesgo asociado.
+**Decisión**: Kanban con límites de WIP, clases de servicio y gates
+proporcionales al riesgo, gobernado por evidencia. Entregar incrementos
+pequeños, independientes y reversibles, con controles de arquitectura,
+privacidad y seguridad clínica proporcionales al riesgo. Cada gate consume
+evidencia verificable; no se producen documentos ni reuniones sin una
+decisión o riesgo asociado. SDD/Spec Kit no es el método de gestión, sino la
+práctica de ingeniería que produce la trazabilidad (constitución → spec →
+plan → ADR → pruebas) y es compatible con Scrum o Kanban.
 
-| Aspecto | Plan-driven / predictivo | Ágil/híbrido seleccionado |
+La primera tabla conserva el contraste predictivo vs. adaptativo como
+contexto; la segunda compara los dos métodos candidatos.
+
+| Aspecto | Plan-driven / predictivo | Kanban con límites de WIP, clases de servicio y gates proporcionales al riesgo |
 |---|---|---|
 | Trazabilidad y contratación | Favorece una línea base documental formal y alineación contractual/regulatoria inicial. | Mantiene matriz requisito-prueba, ADR, aprobaciones y evidencia por incremento; exige disciplina para que lo incremental siga siendo auditable. |
 | Integraciones inciertas | Secuencia y alcance se fijan temprano; cambios tardíos en monolito, HCE o satélites pueden provocar retrabajo amplio. | Prueba contratos y fallas temprano en lotes acotados; adapta el alcance con base en resultados, respetando acuerdos y ventanas públicas. |
@@ -125,6 +130,17 @@ sin una decisión o riesgo asociado.
 | Velocidad y coordinación | Hitos formales hacen visibles aprobaciones y dependencias, pero pueden elevar el tiempo de respuesta. | Reduce tamaño de lote y acelera retroalimentación; requiere coordinación explícita entre áreas y proveedores. |
 | Control técnico | Baseline y diseño inicial pueden reducir cambios; aun así, un diseño equivocado puede consolidarse. | Automatización y revisión temprana limitan regresiones; sin control de deuda, WIP y límites de contexto puede crecer la erosión arquitectónica. |
 | Riesgo y mitigación | Adecuado para compromisos fijos, dependencias conocidas y aprobación previa. | Adecuado para interfaces frágiles y requisitos que se validan progresivamente; no sustituye aprobación jurídica, clínica ni de seguridad. |
+
+**Comparación de métodos: Scrum vs. Kanban con gates de riesgo**:
+
+| Criterio situado | Scrum (sprints de 2 semanas) | Kanban con WIP, clases de servicio y gates |
+|---|---|---|
+| Cadencia vs. ventanas de contratación pública y del proveedor HCE | Las ventanas externas no coinciden con el sprint; el compromiso se rompe o se infla. | El trabajo entra cuando la ventana se abre; clase "fecha fija" para hitos de contratación. |
+| Esperas externas | Ítems bloqueados por HCE o agenda dejan el sprint incompleto. | Bloqueo visible en el tablero; el WIP liberado se dedica a lo no bloqueado. |
+| WIP con 8 personas | Implícito en la capacidad del sprint. | Explícito por columna; máximo un spike de alto riesgo activo. |
+| Previsibilidad de fechas | Mayor para alcance estable (velocidad por sprint). | Probabilística a partir de lead time; menos apta para fechas contractuales cerradas. |
+| Spikes acotados (≤ 5 días hábiles) | Deben encajar en el sprint o partirse. | Entran como ítem con límite de tiempo propio. |
+| Costo de ceremonias para jurídico y clínica | Planning, review y retro recurrentes con áreas no técnicas. | Participan solo en gates proporcionales y revisión quincenal de métricas. |
 
 **Reglas de flujo**:
 
@@ -136,6 +152,13 @@ sin una decisión o riesgo asociado.
 - Limitar WIP por equipo a la capacidad real disponible; fijar el valor en G2
   a partir de disponibilidad clínica, ventanas de proveedor y carga de
   contratación, y revisarlo con métricas de flujo.
+- Clases de servicio: "expedito" para defectos críticos (salta la cola y
+  respeta su propio límite de WIP), "fecha fija" para ventanas de
+  contratación pública o del proveedor HCE, y "estándar" para el resto. Los
+  ítems bloqueados por dependencias externas se marcan visiblemente y cuentan
+  dentro del WIP.
+- Revisión quincenal de métricas (lead time y defectos críticos
+  posintegración) para sostener la retroalimentación sin cadencia de sprint.
 - Integrar cambios pequeños con CI; revisar ADR y matriz requisito-prueba en
   los cambios que alteran límites, contratos o tratamiento de datos.
 - No promover una liberación con defecto crítico, control de privacidad sin
@@ -176,7 +199,7 @@ concretas pendientes de evidencia y contratación en G2.
 duplicadas o confirmaciones falsas en escenarios de falla; aislamiento de
 credenciales y límites de confianza; minimización de datos clínicos en
 mensajes; operación recuperable ante duplicados/reintentos; disponibilidad
-end-to-end por capacidad y sede; integración soportable por ANS y ventanas
+de extremo a extremo por capacidad y sede; integración soportable por ANS y ventanas
 públicas; reversibilidad y evidencia en CI.
 
 **Consecuencias positivas**:
@@ -198,7 +221,7 @@ públicas; reversibilidad y evidencia en CI.
 - Una HCE o agenda sin contrato estable puede impedir completar el spike; no
   se simulará una integración exitosa con un stub como evidencia de contrato
   real.
-- La disponibilidad end-to-end hereda fallas de proveedores; contratos y
+- La disponibilidad de extremo a extremo hereda fallas de proveedores; contratos y
   mecanismos de degradación deben acordarse antes de comprometer SLO.
 - Custodia, ubicación, acceso, retención y eliminación de datos cloud requieren
   aprobación de seguridad y jurídico antes de uso con información real.
@@ -271,14 +294,14 @@ a pacientes por sí solas.
 | Identificador | Propósito | Ámbito/servicio | Cohorte/exposición | Condición de retiro | Responsable |
 |---|---|---|---|---|---|
 | `agenda-web-booking` | Habilitar el flujo digital que solicita confirmación al monolito | Agenda/orquestación | Datos sintéticos, equipo interno, luego cohorte aprobada por operaciones | Retirar al completar el despliegue aprobado y cerrar la ruta de reversión temporal; registrar fecha límite antes de activarlo | Líder de integración |
-| `reminders-sms-wa` | Activar recordatorios por canal permitido sin datos clínicos innecesarios | Notificaciones | Pruebas y pacientes con preferencia/base legal confirmada | Retirar si cambia el contrato/canal o al terminar la fase de rollout; fecha límite registrada antes de activarlo | Responsable de atención al usuario |
+| `reminders-sms-wa` | Activar recordatorios por canal permitido sin datos clínicos innecesarios | Notificaciones | Pruebas y pacientes con preferencia/base legal confirmada | Retirar si cambia el contrato/canal o al terminar la fase de despliegue gradual; fecha límite registrada antes de activarlo | Responsable de atención al usuario |
 | `representative-portal-access` | Habilitar consultas de representantes verificados con autorización vigente | Identidad y portal | Solo cohortes verificadas y alcance aprobado por jurídico/seguridad | Retirar al consolidar la política de autorización como control estándar o si la verificación falla; fecha límite registrada antes de activarlo | Seguridad de TI |
-| `teleconsult-live-session` | Habilitar audio/video y soporte documental tras validar el servicio | Teleconsulta | Prueba controlada; luego cohorte clínica aprobada | Retirar al cambiar/cerrar el servicio integrado o al finalizar rollout; fecha límite registrada antes de activarlo | Responsable clínico de teleconsulta |
+| `teleconsult-live-session` | Habilitar audio/video y soporte documental tras validar el servicio | Teleconsulta | Prueba controlada; luego cohorte clínica aprobada | Retirar al cambiar/cerrar el servicio integrado o al finalizar el despliegue gradual; fecha límite registrada antes de activarlo | Responsable clínico de teleconsulta |
 | `lab-results-patient-portal` | Habilitar resultados publicados para pacientes autorizados | Portal de laboratorio | Resultados sintéticos y cohortes habilitadas por operación clínica | Retirar al reemplazar la ruta de publicación o si falla integridad/permisos; fecha límite registrada antes de activarlo | Responsable de laboratorio |
 
 **Política obligatoria**:
 
-- Toggle nuevo requiere identificador, owner por rol, propósito, cohorte,
+- Toggle nuevo requiere identificador, responsable por rol, propósito, cohorte,
   fecha de activación, condición y fecha límite de retiro, procedimiento de
   rollback y referencia al gate que autorizó su uso.
 - Empieza desactivado; solo se activa después de CI, prueba de contrato y
@@ -303,8 +326,8 @@ a pacientes por sí solas.
 | Continuidad y 99,9 % | Medir recorrido completo por capacidad y sede, contando dependencia caída si bloquea | Definición SLI/SLO, fuente, periodo, reportes de disponibilidad y pruebas de fallas | G2, observabilidad, gate operativo |
 | Integraciones frágiles | Contratos versionados, adaptadores aislados, reintento idempotente y evidencia de ANS | Inventario de interfaces, contrato/ANS, resultados de spike, alertas y conciliación | G2, cambio de contrato, CI |
 | Reducción de admisión ≥30 % y no-shows ≥20 % relativo | Baseline comparable, seguimiento por tipo de atención/sede y ajuste de estacionalidad | Datos agregados aprobados, definiciones de inicio/fin, análisis de periodos equivalentes | Baseline, incremento y evaluación de resultado |
-| Flujo y calidad equilibrados | Revisar lead time y frecuencia junto con CI, defectos críticos y disponibilidad | Dashboard/registro con definición, fuente, periodo, owner, baseline y meta | Cada ciclo y gate de liberación |
-| Toggle temporal y reversible | Toggle default-off con owner, cohorte, fecha y condición de retiro | Inventario vigente, decisión de gate y evidencia de retirada | Antes de habilitar, cada release y cierre |
+| Flujo y calidad equilibrados | Revisar lead time y frecuencia junto con CI, defectos críticos y disponibilidad | Tablero/registro con definición, fuente, periodo, responsable, línea base y meta | Cada ciclo y gate de liberación |
+| Toggle temporal y reversible | Toggle desactivado por defecto con responsable, cohorte, fecha y condición de retiro | Inventario vigente, decisión de gate y evidencia de retirada | Antes de habilitar, cada release y cierre |
 
 | Métrica | Definición y fuente | Objetivo/umbral | Responsable y cadencia |
 |---|---|---|---|
@@ -315,12 +338,26 @@ a pacientes por sí solas.
 | Frecuencia de despliegue | Liberaciones que superan gates por periodo acordado | Baseline y meta aprobados en G2; nunca premiar despliegue sin calidad | Ingeniería/operaciones; cada periodo |
 | Ejecuciones exitosas en CI | Ejecuciones aprobadas / ejecuciones completas por conjunto de pruebas identificado | Baseline, alcance y umbral aprobados en G2; evidencia accesible antes de gate | Ingeniería; cada cambio y gate |
 | Defectos críticos posintegración | Defectos de severidad crítica encontrados tras integrar dependencias | Cero abiertos al liberar; medir encontrados por periodo y tendencia | Ingeniería, seguridad y responsable clínico; cada integración |
-| Disponibilidad end-to-end | Recorrido de cada capacidad que concluye correctamente por sede urbana; fallas de dependencia que bloquean cuentan como no disponible | ≥99,9 % en horario crítico por capacidad y sede; horario/periodo/sonda aprobados en G2 | Operaciones y seguridad; periodo aprobado |
+| Disponibilidad de extremo a extremo | Recorrido de cada capacidad que concluye correctamente por sede urbana; fallas de dependencia que bloquean cuentan como no disponible | ≥99,9 % en horario crítico por capacidad y sede; horario/periodo/sonda aprobados en G2 | Operaciones y seguridad; periodo aprobado |
 | Resiliencia de cola y fallas | Pérdidas, efectos duplicados, retraso y tiempo de recuperación en pruebas controladas | Cero pérdidas/efectos duplicados; presupuestos de tiempo/carga definidos en G2 | Integración/operaciones; spike y pruebas de recuperación |
 
-Los criterios de medición deben conservar fuente, periodo, owner, baseline,
+Los criterios de medición deben conservar fuente, periodo, responsable, línea base,
 meta y supuestos. Lead time y frecuencia no se optimizan aislados de calidad,
 seguridad clínica ni cumplimiento.
+
+**Pareja principal de métricas acopladas**: lead time (flujo/valor) y
+defectos críticos posintegración (calidad/defecto); las demás métricas de la
+tabla son de soporte. Referencia para lectura: lead time ≤ 10 días hábiles
+por incremento, marcado como *Supuesto ilustrativo (pendiente de baseline en
+G2)*, no como meta aprobada; cero defectos críticos abiertos al liberar ya es
+exigencia de SC-006. Se revisan juntas en la revisión quincenal de métricas.
+
+| Lead time | Defectos críticos | Lectura | Acción |
+|---|---|---|---|
+| ↓ | ↓ | Flujo sano: el incremento sale antes sin degradar calidad. | Mantener WIP; evaluar ampliar cohorte solo con gate de liberación. |
+| ↓ | ↑ | Velocidad comprada con calidad. | Endurecer gate, bajar WIP y analizar causa raíz antes de iniciar trabajo nuevo. |
+| ↑ | ↓ | Calidad sostenida, pero flujo frenado por esperas externas o gates sobredimensionados. | Revisar bloqueos por dependencia y clases de servicio; escalar con proveedor/contratación; ajustar proporcionalidad del gate. |
+| ↑ | ↑ | Deterioro del sistema: más espera y más fallas. | Dejar de iniciar trabajo, concentrar al equipo en defectos y revisar ADR-001 y contratos de integración. |
 
 ## Gate próxima G2: arquitectura validada / exploración técnica acotada
 
@@ -328,36 +365,54 @@ seguridad clínica ni cumplimiento.
 contractualmente viable, observable y reversible antes de ampliar desarrollo o
 exponer flujos a pacientes.
 
-**Evidencia mínima de entrada/salida**:
+**Evidencias mínimas (3)**:
 
-1. ADR-001 revisado y aprobado por arquitectura/ingeniería, seguridad de TI,
-   responsables clínicos y jurídico; decisiones diferidas identificadas con
-   owner, evidencia y condición de reabrir el ADR.
-2. Reporte del spike con hipótesis, alcance, duración efectiva, datos
-   sintéticos, medidas, umbrales firmados antes de ejecutar, resultados,
-   defectos y decisión continuar/ajustar/detener.
-3. Mapa de dependencias con propietario, contrato/versión, ANS, ventana de
-   cambio, modos de falla y contacto de escalamiento para monolito, HCE,
-   facturación, documentos, mensajería, autenticación, pagos, teleconsulta y
-   mesa de ayuda clínica.
-4. Matriz requisito-prueba preliminar que cubra privacidad, consentimiento,
-   disponibilidad, consistencia clínica, accesibilidad, integraciones,
-   notificaciones y estados degradados.
-5. Escenarios Dado-Cuando-Entonces de la especificación ligados a pruebas
-   controladas, incluyendo agenda que falla o responde tarde, autorización
-   ausente/revocada, SMS/WhatsApp fallido, interrupción de teleconsulta,
-   resultado no publicado y conectividad satélite intermitente.
-6. Operaciones y seguridad aprueban horario/periodo/fuente de disponibilidad
-   por capacidad y sede, presupuestos de latencia y retraso de colas, perfil de
-   carga pico, límites de acceso y retención, y umbrales de CI. Si aún no hay
-   medición, registrar baseline pendiente, responsable, método y fecha de
-   decisión; no atribuir un valor ficticio.
-7. Evidencia de control de datos: clasificación, flujos/transfronterizos si
-   aplican, mínimo de datos, permisos, auditoría, tratamiento en colas y
-   aprobación de jurídico/seguridad para la opción cloud propuesta.
-8. Riesgos críticos restantes tienen owner, mitigación, fecha y criterio de
-   aceptación. Ningún acceso de pacientes ni uso de datos reales se autoriza
-   por aprobar G2.
+1. ADR-001 revisado y aprobado por ingeniería, seguridad de TI, responsables
+   clínicos y jurídico.
+2. Reporte del spike con hipótesis, umbrales firmados antes de ejecutar,
+   resultados y decisión continuar/ajustar/detener.
+3. Matriz requisito-prueba preliminar que cubra privacidad, consentimiento,
+   disponibilidad, consistencia clínica e integraciones.
+
+**Evidencias complementarias**:
+
+- Mapa de contexto y dependencias con propietario, contrato/versión, ANS
+  conocidos, ventanas de cambio, límites de confianza, modos de falla y
+  contacto de escalamiento para monolito/agenda, HCE, facturación,
+  repositorio documental, mensajería, autenticación, pagos, mesa de ayuda
+  clínica y el servicio de audio/video para teleconsulta si aplica.
+- Comparación documentada de alternativas de arquitectura y decisiones
+  diferidas identificadas con responsable, evidencia, criterio de
+  reversibilidad y condición para reabrir ADR-001.
+- Alcance técnico del spike: conectividad segura con el centro de datos,
+  capacidades y límites de las interfaces de HCE/legado, exposición de
+  interfaces de programación de aplicaciones (API), tratamiento de
+  latencia/falla, comportamiento de mensajería o colas asincrónicas si se
+  evalúan y viabilidad del servicio de audio/video; el reporte incluye
+  alcance, duración efectiva, uso de datos sintéticos, límites observados,
+  defectos y recomendación, sin presuponer la alternativa seleccionada.
+- Escenarios Dado–Cuando–Entonces ligados a pruebas controladas de alta
+  latencia, indisponibilidad, respuesta repetida, recuperación, autorización
+  ausente/revocada, SMS/WhatsApp fallido, interrupción de teleconsulta,
+  resultado no publicado y conectividad satélite intermitente, con resultados
+  y defectos registrados; extensión de la matriz a accesibilidad,
+  notificaciones y estados degradados.
+- Flujos y control de datos de agenda, consentimiento, teleconsulta y
+  resultados: clasificación, mínimo de datos, reglas de acceso, base legal
+  aplicable, flujos transfronterizos si aplican, tratamiento en colas,
+  auditoría y aprobación de jurídico/seguridad para la opción cloud propuesta.
+- Parámetros operativos aprobados por operaciones y seguridad: línea base,
+  definición, fuente, periodo, responsable y metas propuestas para métricas de
+  operación, flujo/entrega y calidad/estabilidad (incluida disponibilidad
+  urbana de al menos 99,9 % por capacidad y sede), presupuestos de latencia y
+  retraso de colas, perfil de carga pico, límites de acceso y retención y
+  umbrales de CI. Si aún no hay medición, se registra baseline pendiente,
+  responsable, método y fecha de decisión.
+- Registro priorizado de riesgos con responsable, mitigación, evidencia
+  pendiente, fecha de revisión y criterio de aceptación, incluyendo
+  regulación, seguridad clínica, proveedor HCE, legado, APIs, colas, sedes
+  satélites, coordinación entre áreas y contratación pública. Ningún acceso de
+  pacientes ni uso de datos reales se autoriza por aprobar G2.
 
 **Criterio de salida**: evidencia reproducible para los invariantes de
 integridad, no duplicación, autorización, privacidad y continuidad; ADR-001
@@ -370,7 +425,7 @@ la aprobación.
 
 | Fase | Entrega incremental | Gate / condición |
 |---|---|---|
-| G2 | ADR-001, spike, mapa de dependencias, baseline y matriz preliminar | Aprobar solo con evidencias mínimas anteriores |
+| G2 | ADR-001, reporte del spike y matriz preliminar (mínimas); mapa de dependencias y baseline (complementarias) | Aprobar solo con las tres evidencias mínimas y el criterio de salida |
 | Fundación de integración | Conectividad, identidad de servicio, auditoría, adaptador de agenda y CI de contratos | Prueba de aceptación monolito; no registrar reserva fuera de fuente autorizada |
 | Agenda y recordatorios | Búsqueda/reserva/cambios web y asistencia de admisiones; SMS/WhatsApp solo como recordatorio | No-falsa confirmación, privacidad y conciliación demostradas |
 | Acceso y teleconsulta | Representantes legales verificados, sesión sincrónica y documentos autorizados | Servicio aprobado por G2; permisos, interrupción y auditabilidad demostrados |
@@ -381,9 +436,9 @@ Las fechas de cada fase se acuerdan con contratación pública, operaciones y
 proveedores; no se infieren del tamaño del equipo ni de un calendario de
 desarrollo idealizado.
 
-## Project Structure
+## Estructura del proyecto
 
-### Documentation (this feature)
+### Documentación (esta funcionalidad)
 
 ```text
 specs/001-san-gabriel-capacidades/
@@ -391,14 +446,14 @@ specs/001-san-gabriel-capacidades/
 ├── research.md
 ├── data-model.md
 ├── quickstart.md
+├── matriz-trazabilidad.md
 ├── contracts/
 │   └── interface-boundaries.md
-├── adr/
-│   └── ADR-001-cloud-orchestration.md
-└── tasks.md                 # Se genera con /speckit-tasks, no aquí
+└── adr/
+    └── ADR-001-cloud-orchestration.md
 ```
 
-### Source Code (logical target, not created in this planning phase)
+### Código fuente (estructura lógica objetivo; no se crea en esta fase)
 
 ```text
 patient-web/
@@ -420,30 +475,31 @@ tests/
 └── privacy-clinical-safety/
 ```
 
-**Structure Decision**: Mantener límites lógicos por capacidad y adaptadores
+**Decisión de estructura**: Mantener límites lógicos por capacidad y adaptadores
 por sistema externo. El árbol no describe directorios existentes ni obliga a
 separar repositorios; la distribución física se decide después de G2 y de
 revisar capacidades reales del equipo.
 
-## Constitution Check
+## Verificación constitucional
 
-*GATE: Passes for planning; no patient exposure or production deployment is
-authorized by this plan alone. Re-check after G2 and before each release.*
+*Resultado: aprobada para planificación. Este plan no autoriza por sí solo
+exposición a pacientes ni despliegue productivo; se verifica de nuevo después
+de G2 y antes de cada liberación.*
 
 | Principio constitucional | Comprobación en este plan | Estado |
 |---|---|---|
-| Cumplimiento, confidencialidad y seguridad clínica | Control de acceso y consentimientos, uso de datos sintéticos, revisión jurídica/clínica y disponibilidad urbana end-to-end | Cumple con gate |
-| Entrega híbrida gobernada por evidencia | Lotes pequeños, WIP explícito, CI, criterios de salida y gate G2 | Cumple |
+| Cumplimiento, confidencialidad y seguridad clínica | Control de acceso y consentimientos, uso de datos sintéticos, revisión jurídica/clínica y disponibilidad urbana de extremo a extremo | Cumple con gate |
+| Entrega con Kanban y gates proporcionales, gobernada por evidencia | Lotes pequeños, WIP explícito, clases de servicio, CI, criterios de salida y gate G2 | Cumple |
 | Reversibilidad y desacoplamiento | Adaptadores, colas donde son seguras, autoridad del monolito, toggles con retiro y spike antes de escalar | Cumple con validación G2 |
 | Trazabilidad y métricas acopladas | ADR, matriz requisito-prueba y métricas de flujo, calidad, clínica y disponibilidad | Cumple |
-| Rigor académico y manejo responsable de información | Distingue hechos, propuestas y pendientes; no contiene datos sensibles ni enlaces | Cumple |
+| Rigor académico y manejo responsable de información | Distingue hechos, propuestas y pendientes; no contiene datos sensibles ni enlaces externos | Cumple |
 
 **Revisión posterior al diseño**: Las decisiones de proveedor, protocolos,
 almacenamiento, residencia, presupuestos de latencia/carga y ciclo de vida de
 autorizaciones permanecen bajo control de G2. La aprobación de ADR-001 no
 exime de revisar seguridad, clínica, jurídico ni contratación.
 
-## Complexity Tracking
+## Seguimiento de complejidad
 
 No hay excepción a la constitución. La capa de orquestación y los adaptadores
 añaden complejidad deliberada para aislar dependencias frágiles; G2 debe

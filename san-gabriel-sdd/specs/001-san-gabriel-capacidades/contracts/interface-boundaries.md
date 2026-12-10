@@ -5,7 +5,7 @@
 - El monolito es autoridad para disponibilidad y reservas; HCE para datos
   clínicos que administra.
 - El contrato expresa capacidades y estados de negocio, no endpoints,
-  protocolos o formatos ficticios. El formato/versión se acuerda con cada
+  protocolos ni formatos concretos. El formato/versión se acuerda con cada
   proveedor en G2.
 - Los canales llaman a la capa de orquestación; solo los adaptadores acceden a
   sistemas externos. No se permiten conexiones directas desde web o puntos

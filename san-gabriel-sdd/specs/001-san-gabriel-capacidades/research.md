@@ -87,8 +87,8 @@ autorizados indebidamente. Medir p50/p95 y carga observada, pero fijar
 presupuestos de latencia, cola, carga y CI con baseline y aprobación de
 operaciones/seguridad antes de declarar éxito.
 
-**Razón**: las cifras necesarias dependen de ventanas clínicas, ANS y
-estacionalidad; inventarlas falsearía la aceptación.
+**Razón**: estos valores dependen de ventanas clínicas, ANS y
+estacionalidad; solo una línea base medida permite una aceptación válida.
 
 **Fuentes que G2 debe consolidar**: métricas agregadas de agenda y admisión,
 inasistencias, tráfico de mensajería, ejecuciones CI, defectos

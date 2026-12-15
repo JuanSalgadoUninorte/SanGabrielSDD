@@ -1,10 +1,17 @@
 <!--
 Sync Impact Report
-Version change: scaffold without a version → 1.0.0 (initial adoption)
-Modified principles: initial definitions for all five core principles
-Added sections: none; the active template sections are populated
+Version change: 1.0.0 → 1.0.1 (PATCH: aclaraciones editoriales)
+Modified principles:
+- II. "Entrega ágil híbrida gobernada por evidencia" → "Entrega con Kanban y
+  gates proporcionales, gobernada por evidencia": nombra el método ya adoptado
+  en plan.md (Kanban con límites de WIP, clases de servicio y gates).
+- V. Aclara que el README del repositorio es la entrega, que el límite de
+  1.200–1.600 palabras aplica solo a él y que se permiten enlaces relativos
+  internos; se mantienen excluidos datos sensibles y enlaces externos.
+Added sections: none
 Removed sections: none
-Follow-up TODO: confirm the original ratification date
+Templates requiring updates: none (plan.md y README.md ya reflejan Kanban)
+Follow-up TODO: none; fecha de ratificación tomada del commit 2f533ab
 -->
 
 # Red Hospitalaria Metropolitana San Gabriel Constitution
@@ -22,10 +29,12 @@ puerta de calidad si queda sin evidencia una obligación aplicable o un riesgo
 clínico crítico. La disponibilidad de las dos sedes urbanas MUST alcanzar al
 menos 99,9 % según el objetivo operativo del caso.
 
-### II. Entrega ágil híbrida gobernada por evidencia
+### II. Entrega con Kanban y gates proporcionales, gobernada por evidencia
 
-El trabajo MUST avanzar en ciclos cortos e incrementos verificables, con
-controles y puertas de calidad proporcionales al riesgo. Cada gate MUST exigir
+El trabajo MUST fluir mediante Kanban, con límites de trabajo en curso (WIP)
+explícitos, clases de servicio (expedito, fecha fija y estándar) e incrementos
+pequeños y verificables, con controles y puertas de calidad proporcionales al
+riesgo. Cada gate MUST exigir
 artefactos comprobables adecuados al cambio (por ejemplo, pruebas, revisión de
 riesgos, evidencia de integración o aprobación clínica cuando corresponda);
 no se exigirán ceremonias ni documentos que no reduzcan un riesgo ni aporten
@@ -60,11 +69,13 @@ seguridad clínica, privacidad o calidad.
 
 Los análisis y diseños MUST conservar rigor técnico de posgrado y distinguir
 hechos del caso, supuestos, riesgos y decisiones. Los entregables de la
-actividad MUST preparar insumos para un informe técnico breve de 1.200–1.600
-palabras y cubrir los cinco formatos obligatorios indicados por la consigna,
-sin inventar sus nombres o campos. El cuerpo de esos entregables MUST excluir
-datos sensibles y enlaces; la evidencia se presentará de forma verificable
-sin exponer información de pacientes ni credenciales.
+actividad MUST cubrir los cinco formatos obligatorios indicados por la
+consigna, sin inventar sus nombres o campos. El README del repositorio es la
+entrega principal y MUST mantenerse entre 1.200 y 1.600 palabras sin contar
+tablas; ese límite no aplica a los artefactos de soporte. Los entregables MUST
+excluir datos sensibles y enlaces externos; se permiten enlaces relativos a
+archivos del propio repositorio para que la evidencia sea verificable, sin
+exponer información de pacientes ni credenciales.
 
 ## Restricciones y atributos de calidad
 
@@ -133,4 +144,4 @@ en cada gate proporcional al riesgo y en revisiones periódicas de arquitectura;
 hallazgos y excepciones se registrarán con responsable, evidencia y fecha de
 cierre.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): confirmar fecha original | **Last Amended**: 2026-12-09
+**Version**: 1.0.1 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
